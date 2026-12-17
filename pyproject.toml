@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "codess"
 description = "Local session record store for Claude Code, Codex, and Cursor"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 dynamic = ["version"]
 dependencies = [
   "zstandard>=0.23",
@@ -199,7 +199,7 @@ ignore = [
 # is validated. Tightening those needs the candidate-record contract (W04),
 # so the settings below are what can be enforced today without annotating
 # around a decode boundary that is about to change.
-python_version = "3.11"
+python_version = "3.12"
 files = ["src"]
 ignore_missing_imports = true
 warn_unused_configs = true

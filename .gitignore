@@ -273,7 +273,6 @@ share/python-wheels/
 .installed.cfg
 *.egg
 MANIFEST
-uv.lock
 
 # PyInstaller - inject date/other infos into exe
 *.manifest

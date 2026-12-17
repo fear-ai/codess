@@ -14,6 +14,7 @@ from cursor_fixtures import (
     put_records,
 )
 
+from codess import cursor_source
 from codess.adapters import cursor
 from codess.adapters.cursor import (
     _bubble_timestamp,
@@ -315,7 +316,8 @@ class TestSelectionMarker:
             )
         assert get_sqlite_container_marker(db) != container_before
 
-    def test_sidecar_free_wal_workspace_uses_immutable_fallback(self, tmp_path):
+    @staticmethod
+    def _sidecar_free_wal_db(tmp_path):
         db = tmp_path / "state.vscdb"
         with sqlite3.connect(db) as conn:
             conn.execute("PRAGMA journal_mode=WAL")
@@ -323,14 +325,39 @@ class TestSelectionMarker:
             conn.execute("PRAGMA wal_checkpoint(TRUNCATE)")
         Path(str(db) + "-wal").unlink(missing_ok=True)
         Path(str(db) + "-shm").unlink(missing_ok=True)
+        return db
 
-        with pytest.raises(sqlite3.OperationalError), sqlite3.connect(
-            db.resolve().as_uri() + "?mode=ro", uri=True
-        ) as conn:
-            conn.execute("SELECT 1 FROM sqlite_schema LIMIT 1").fetchone()
+    def test_sidecar_free_wal_workspace_opens_readonly(self, tmp_path):
+        # Older SQLite (3.51 and before) refuses a plain read-only open of this
+        # shape and newer SQLite accepts it; either way the reader must succeed.
+        db = self._sidecar_free_wal_db(tmp_path)
         with closing(connect_readonly(db)) as conn:
             assert conn.execute("PRAGMA quick_check").fetchone()[0] == "ok"
         assert not has_bubble_rows(db)
+
+    def test_sidecar_free_wal_workspace_uses_immutable_fallback(self, tmp_path, monkeypatch):
+        # Simulate the older SQLite refusal so the fallback runs on any version.
+        db = self._sidecar_free_wal_db(tmp_path)
+        real_open = cursor_source.open_readonly
+        calls = []
+
+        class Refusing:
+            def execute(self, *args):
+                raise sqlite3.OperationalError("unable to open database file")
+
+            def close(self):
+                pass
+
+        def refusing_open(path, *, immutable=False, **kwargs):
+            calls.append(immutable)
+            if not immutable:
+                return Refusing()
+            return real_open(path, immutable=immutable, **kwargs)
+
+        monkeypatch.setattr(cursor_source, "open_readonly", refusing_open)
+        with closing(connect_readonly(db)) as conn:
+            assert conn.execute("PRAGMA quick_check").fetchone()[0] == "ok"
+        assert calls == [False, True]
 
 
 class TestGetDbMetrics:

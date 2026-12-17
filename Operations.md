@@ -14,7 +14,7 @@ Codess requires:
 - write access to the machine store, normally `~/.codess/` (see
   [Two `.codess` Directories](#two-codess-directories)).
 
-`pyproject.toml` states the supported floor (`requires-python = ">=3.11"`); that
+`pyproject.toml` states the supported floor (`requires-python = ">=3.12"`); that
 is the only interpreter requirement the repository carries. `.python-version` is
 gitignored: an operator using pyenv may create one locally to select an
 interpreter inside the tree, and without it the floor still applies.
