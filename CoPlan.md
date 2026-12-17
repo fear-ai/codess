@@ -1582,6 +1582,7 @@ adapter would create a second, inconsistent decode path.
 | Project orientation | Select Project store sets; summarize source systems, Sessions, time, models, Actors, tools, and evidence coverage | Datasette; CodeBurn and Claude Monitor UX patterns | Datasette browses databases independently; the monitors summarize a narrower token/cost model. |
 | Activity exploration | Apply period and cohort filters; return time buckets and breakdowns; retain unknown and incomplete measures | CodeBurn charts; ccusage periods and tables; Claude Monitor terminal views | Their measures emphasize calls, tokens, cost, quota, and inferred activity rather than Codess Events and relationships. |
 | Session investigation | Search content and structured fields; expand a match through Session order, Interaction, Model Turn, tool, and Artifact links | Datasette SQL and stored queries; a Codess-native renderer | Usage-monitor payloads lack the content and relationship graph required for reconstruction. |
+| Session transport | Move a vendor chat store between machines and leave Codess as the decoder | cursaves, last commit 14 May 2026 | cursaves exports Cursor's store to git or S3, groups snapshots by git remote, and rewrites paths on import. That rewrite changes the store a later ingest reads. |
 | Cross-Project comparison | Apply the same query and definitions to several selected Project store sets | Codess typed query; later analytical consumers | Loading several SQLite files does not itself provide a common cross-database query or reconcile scope and completeness. |
 | Reuse and publication | Emit bounded JSON or CSV with stable identities, scope, ordering, provenance, and truncation state | Datasette renderers; ccusage and Claude Monitor output patterns; OpenTelemetry and Langfuse | Existing external schemas omit Codess Source and mapping evidence or assume live, complete request traces. |
 
@@ -1637,6 +1638,14 @@ would be dishonest until Codess owns those measurements, and the Swift UI is too
 platform-specific to adopt merely for historical Session activity. A separate
 consumer of a future Codess result is more plausible than extending its current
 provider enum.
+
+**cursaves** moves Cursor chats between machines. It exports the local
+workspace store to a git remote or an S3 bucket and rewrites paths on import.
+The last commit is 14 May 2026. A restored chat is another copy of a Cursor
+Source, grouped by git remote rather than by the Codess Project path. Codess
+keeps its own decode of the vendor store. An import that rewrites that store
+changes the evidence under a later ingest. cursaves stays a transport
+reference. Codess decodes the vendor store itself.
 
 OpenTelemetry GenAI conventions and Langfuse remain possible selected-export
 targets. They offer trace, generation, tool, model, usage, latency, metadata,
