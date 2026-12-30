@@ -203,7 +203,7 @@ def test_query_duplicate_session_ids_route_by_global_number():
             ["query", "--dir", str(proj), "--sessions", "--id"], env=env
         )
         shown = _run(
-            ["query", "--dir", str(proj), "-sess", "1", "--show", "prompt"],
+            ["query", "--dir", str(proj), "--sess", "1", "--show", "prompt"],
             env=env,
         )
         tools = _run(["query", "--dir", str(proj), "--tool", "0"], env=env)

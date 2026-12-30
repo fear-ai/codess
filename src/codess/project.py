@@ -685,7 +685,7 @@ def build_parser() -> argparse.ArgumentParser:
         help="query: with --sessions, number rows (1=most recent)",
     )
     p.add_argument(
-        "-sess",
+        "--sess",
         type=int,
         metavar="N",
         dest="sess",
@@ -702,7 +702,7 @@ def build_parser() -> argparse.ArgumentParser:
         choices=["prompt", "pr", "agent", "tool", "perm"],
         default=None,
         metavar="MODE",
-        help="query: with -sess, which parts to show",
+        help="query: with --sess, which parts to show",
     )
     p.add_argument(
         "--permissions",

@@ -389,7 +389,7 @@ def _run(args: argparse.Namespace) -> int:
     if getattr(args, "sess", None) is not None and getattr(
         args, "session_identifier", None
     ):
-        return fail('codess: -sess and --session-id are mutually exclusive')
+        return fail('codess: --sess and --session-id are mutually exclusive')
     primary_modes = [
         getattr(args, "tool", None) is not None,
         bool(getattr(args, "sessions", False)),
@@ -417,7 +417,7 @@ def _run(args: argparse.Namespace) -> int:
         getattr(args, "sess", None) is not None
         or getattr(args, "session_identifier", None)
     ):
-        return fail('codess: --show requires -sess or --session-id')
+        return fail('codess: --show requires --sess or --session-id')
     if getattr(args, "sess_id", False) and not getattr(args, "sessions", False):
         return fail('codess: --id requires --sessions')
 
@@ -542,7 +542,7 @@ def _run(args: argparse.Namespace) -> int:
             return _artifacts(scope, limit)
         if getattr(args, "coverage", False):
             return _coverage(scope)
-        return fail('Specify --tool, --sessions, -sess, --session-id, --permissions, --task-review, --lineage, --audit, --diagnostics, --artifacts, --coverage, --stats, or --taxonomy')
+        return fail('Specify --tool, --sessions, --sess, --session-id, --permissions, --task-review, --lineage, --audit, --diagnostics, --artifacts, --coverage, --stats, or --taxonomy')
     finally:
         scope.close()
 
