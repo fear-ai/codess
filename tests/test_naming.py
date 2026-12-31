@@ -1,4 +1,4 @@
-"""The naming rules CLAUDE.md states, enforced where no lint rule can.
+"""The naming rules AGENTS.md states, enforced where no lint rule can.
 
 Ruff's `A` family reports a parameter shadowing a *builtin*; nothing in ruff
 reports one shadowing a module-level name in the same file. mypy reports it, but
@@ -28,7 +28,7 @@ def _modules() -> list[Path]:
 
 
 def test_no_parameter_shadows_a_module_level_function() -> None:
-    """CLAUDE.md rule 1.
+    """AGENTS.md rule 1.
 
     `configure(profile=...)` beside a module function `profile()` reads as the
     function to a person and resolves to the parameter to the interpreter -- which
@@ -59,7 +59,7 @@ def test_no_parameter_shadows_a_module_level_function() -> None:
 
 
 def test_a_parameter_rebind_keeps_the_parameters_own_value() -> None:
-    """CLAUDE.md rule 2, in the form that can be checked statically.
+    """AGENTS.md rule 2, in the form that can be checked statically.
 
     `registry = registry.expanduser().resolve()` is the benign idiom -- same type,
     same meaning, and the expression mentions the name it rebinds. A rebind whose
@@ -110,7 +110,7 @@ def test_a_parameter_rebind_keeps_the_parameters_own_value() -> None:
 
 def test_the_naming_rules_are_documented_where_code_is_governed() -> None:
     """A rule enforced by a test and written down nowhere is a rule nobody can
-    follow. CLAUDE.md had no code naming section at all, which is why these
+    follow. AGENTS.md had no code naming section at all, which is why these
     conventions lived only in the reviewer's head."""
     text = (SRC.parent / "AGENTS.md").read_text(encoding="utf-8")
     assert "## Code Naming" in text

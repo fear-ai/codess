@@ -2422,7 +2422,7 @@ complementary and neither alone is sufficient:
 |---|---|---|---|
 | ruff `A` | `select` in `pyproject.toml` | A parameter or local shadowing a **builtin** | Selected; reports zero, so it locks the property in |
 | mypy `assignment` | `[tool.mypy]`, run by `tools/quality_report.py` | A name **rebound to a different type**, which is every case in the table | Reported against a recorded ceiling, not yet a gate |
-| Naming rules | CLAUDE.md code-naming section | A parameter reusing a module function's name; a local rebinding a parameter | Convention, checked in review |
+| Naming rules | AGENTS.md code-naming section | A parameter reusing a module function's name; a local rebinding a parameter | Convention, checked in review |
 
 The gap that remains is the one no tool covers: a parameter shadowing a
 module-level name at the *same* type, which neither `A` nor an `assignment`
@@ -2592,7 +2592,7 @@ line rejects the whole header rather than half-populating it.
 
 Ninety references from source and tests into numbered document sections were
 removed, together with two citing work-item identifiers. The rule they leave
-behind is the one CLAUDE.md states for identifiers, extended to section numbers
+behind is the one AGENTS.md states for identifiers, extended to section numbers
 for the same reason.
 
 **A section number is a moving target and a code comment is not.** Renumbering

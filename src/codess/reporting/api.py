@@ -113,7 +113,7 @@ def configure(
     global _SINKS, _RING, _MIN_LEVEL, _PROFILE, _ROOTS
     # `profile_name` and `redaction_roots` rather than `profile` and `roots`:
     # both of those are module-level accessors in this file, and a parameter
-    # reusing the name of a function it sits beside is the shadowing CLAUDE.md's
+    # reusing the name of a function it sits beside is the shadowing AGENTS.md's
     # naming rule forbids.
     resolved = resolve(profile_name, privacy)
     _PROFILE = resolved

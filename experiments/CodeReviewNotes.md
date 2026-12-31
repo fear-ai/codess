@@ -121,7 +121,7 @@ per-site level this session. Do not cite these as "reviewed and safe."
   151 errors, concentrated in `ingest_cmd.py` and the three adapters) but
   ruff's `ANN*` rules duplicate what mypy already reports more precisely;
   treating both as separate action items double-counts the same gap.
-- `D1xx` (missing docstrings) — deliberately not a target. CLAUDE.md's own
+- `D1xx` (missing docstrings) — deliberately not a target. AGENTS.md's own
   style guidance ("no comments unless the WHY is non-obvious") argues against
   enforcing `D1xx`, not for it.
 - `PLR0912` / `PLR0915` / `PLR0911` / `PLR0913` (complexity/size/arg-count) —
@@ -293,7 +293,7 @@ with its share of the branches.
 not found as a meaningful contributor. Functions in this codebase are long
 because of branch count and parameter count, not because of comment
 density; the flagged functions are, if anything, comment-sparse relative to
-their length, consistent with CLAUDE.md's own "no comments unless the WHY
+their length, consistent with AGENTS.md's own "no comments unless the WHY
 is non-obvious" convention already holding in practice (see 1.3 on `D1xx`).
 Not a category with findings here — recorded so a future pass doesn't
 re-ask the question without an answer on file.
