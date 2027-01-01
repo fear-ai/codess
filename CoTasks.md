@@ -5195,10 +5195,40 @@ root, or a folder holding several Projects -- records its Sessions under that
 path, which Codess treats as a container, so they reach no store. And a Session
 started in one Project often works in another: it reads, edits, and runs commands
 in a sibling repository, so that repository's history is recorded under the
-first. Measured on one machine: four grouping directories hold Claude Code
-records, named over 200 times in the vendor's prompt history; one catalogued
-Project has no Sessions of its own because all of its work -- over a hundred
-prompts and a Codex rollout -- was done from two sibling Projects.
+first. Both occur in practice: grouping directories hold Claude Code records, and
+a catalogued Project can have no Sessions of its own because all of its work was
+done from sibling Projects.
+
+**Six places, not one.** What is called a Session's directory is up to six
+different facts, and each answers a different question:
+
+| Place | Where it is read | What it decides |
+|---|---|---|
+| Launch directory | the first record's `cwd`; Codex `session_meta` | which record folder the vendor uses, so where the Session is found |
+| Record location | the slug directory, a rollout path, a workspace store | how the Source is located again; it may be on another host |
+| Working directory | `cwd` on each Claude record; Codex `turn_context` | what a relative path in that record means |
+| Touched path | tool inputs, `cd` and `git -C` in commands, patch paths | what was worked on |
+| Repository top | the nearest `.git` above a path, by `project_boundary` | which checkout holds it; a nested repository and a linked worktree each have their own |
+| Project location | the catalog, with its aliases and retired paths | which continuing work that is, wherever the files are now |
+
+The filesystem above a repository, a grouping directory or the work root, is
+none of these: it says how an operator arranges files. A Session launched there
+is still evidence about the Projects below it.
+
+**Resolution.** From the touched path, else the working directory, up to the
+repository top, then to the Project whose location or alias holds it; the
+deepest wins. The launch directory only finds the record and is never evidence
+of what was worked on. A path that resolves to no Project, or to two, is reported
+as such and not assigned to the launch Project. A Session has one launch Project
+at most and may touch any number, or none.
+
+**Where the code differs now.** Selection matches the launch directory alone.
+`canonicalize` drops a parent when a child is present, which is what removes a
+Session launched in a grouping directory. `get_session_metadata` keeps the first
+`cwd` and a count of the others from a bounded prefix, so a later change of
+directory is not seen. [CoSchema](CoSchema.md#project) says that the working
+directories of one Session stay within one Project; transcripts now contradict
+it, and the statement is to be revised with step 1.
 
 **Signals already in the records.** Claude Code writes the working directory on
 every record, so a mid-Session `cd` is visible, and tool inputs carry file paths
@@ -5210,7 +5240,8 @@ folders and tool-call paths. Codess already extracts file paths into Artifacts.
 **Work.**
 
 1. Resolve every path an Event touches to a catalogued Project by longest-prefix
-   match on its locations (including aliases).
+   match on its locations (including aliases), by the rule above. A relative path
+   is joined to the record's own working directory first.
 2. Keep each Session in the Project it started in, and record a
    Session-touches-Project relation per other Project: counts of reads, edits,
    and commands, first and last time. No Event is duplicated.
@@ -5218,7 +5249,15 @@ folders and tool-call paths. Codess already extracts file paths into Artifacts.
    output instead of dropping them silently.
 4. Let queries by Project optionally include Sessions that touched it, and let a
    container-rooted Session be attributed by the relation when one Project
-   dominates.
+   dominates. A few touches are often a survey and not work, so the relation keeps
+   its counts and the query sets the threshold.
+5. Mark Sessions that a program launched (`entrypoint`), so that they are not
+   taken for an operator's work on the Project they were launched in.
+
+**Order.** Step 3 first: it changes no format and shows what is missed. A
+separate counter of tool calls already resolves touched paths in this way and
+writes one row per Session, day, and place, with the launch directory beside it;
+its rows are an independent check on steps 1 and 2.
 
 **Evidence to close.** No vendor Session under the work root is absent from every
 report; a Project worked on only from a sibling shows those Sessions as touching
